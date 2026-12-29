@@ -1,0 +1,900 @@
+/* ==========================================================================
+   SPAZIO CORPO · sito v9 · foglio di stile condiviso (home, hotel, trainer, EN). In fondo il blocco v9 (body.v9): fedele ai mockup di Daniela. Il piano qui sotto è quello della v8, valido per le pagine en/ ancora in v8
+   --------------------------------------------------------------------------
+   PIANO DI DESIGN (una riga per decisione)
+   - Mondo: hospitality editoriale e quieta; fondi chiari panna e sabbia, marrone per Lidia, nero solo nel footer.
+   - Palette solo dal brand book (p. 8): panna, sabbia, rosa cipria, sage, marrone, nero caldo, bianco. Nessun altro colore.
+   - Testo su chiaro sempre nero pieno o marrone, mai grigio; su marrone e nero, panna o bianco.
+   - Rosa cipria solo per piccoli guizzi: selezione del testo, segno della città scelta. Sage solo come filo decorativo.
+   - Inter per titoli, pulsanti, nav ed etichette; Poppins per i testi corpo e per «Be Our Guest.».
+   - Titoli in Inter 400, un peso solo, spaziatura stretta (-0,025em), a capo bilanciato; nessuna etichetta sopra i titoli.
+   - Nessun maiuscolo spaziato, nessun text-transform: il maiuscolo esiste solo dove è nel testo (SPAZIO CORPO, GYROTONIC®).
+   - Corpo in Poppins 300 da 17 a 18px, interlinea 1,7, misura massima 62 caratteri; mai testo sotto 15px.
+   - Griglia a 12 colonne, colonna massima 1312px, margini da 16px (telefono) a 64px; tutto allineato al bordo sinistro.
+   - Ritmo largo: sezioni da 88 a 152px di respiro verticale; più spazio sopra un titolo che sotto.
+   - Niente card, niente ombre, niente angoli tondi, niente sfumature: foto e testo stanno sul fondo, le linee sottili solo per i dati.
+   - Il logo è sempre il PNG; nell'hero diventa una testata a tutta colonna, nella nav compare piccolo.
+   - Foto vere ritagliate con aspect-ratio e object-position scelti per ognuna, mai stirate.
+   - Pulsanti ad angoli vivi, testo normale in Inter 500, altezza minima 48px; i link di testo sottolineati con distanza curata.
+   - Un solo momento di movimento: la foto dell'hero si apre dal basso; con «riduci movimento» tutto è fermo.
+   - Focus sempre visibile (2px pieno, scostato 3px), aree di tocco di almeno 44px.
+   - Senza JavaScript tutto funziona: menu aperto in linea, discipline tutte visibili, prenotazione dai pulsanti dell'hero.
+   ========================================================================== */
+
+/* ---------- caratteri ospitati nel sito (SIL OFL, licenze in assets/fonts) ---------- */
+@font-face{font-family:'Inter';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/inter-latin-300-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/inter-latin-ext-300-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/poppins-latin-300-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/poppins-latin-ext-300-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:300;font-display:swap;src:url(fonts/poppins-latin-300-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:300;font-display:swap;src:url(fonts/poppins-latin-ext-300-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/poppins-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/poppins-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* ---------- token ---------- */
+:root{
+  /* palette del brand book, p. 8 */
+  --panna:#F8F1E9;
+  --sabbia:#E7D3BA;
+  --cipria:#D9B7B2;
+  --sage:#A0A48F;
+  --marrone:#674C45;
+  --nero:#0E0D0C;
+  --bianco:#FFFFFF;
+
+  /* linee sottili, ricavate dal nero e dalla panna (non sono colori nuovi) */
+  --linea:rgba(14,13,12,.18);
+  --linea-chiara:rgba(248,241,233,.24);
+
+  /* caratteri */
+  --f-titoli:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-testo:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+
+  /* scala tipografica */
+  --t-display:clamp(38px,5.2vw,72px);
+  --t-hero:clamp(40px,5.6vw,80px);   /* titolo delle hero di hotel e trainer */
+  --t-h2:clamp(32px,3.9vw,54px);
+  --t-h3:clamp(22px,1.8vw,26px);
+  --t-lead:clamp(19px,1.6vw,22px);
+  --t-body:clamp(17px,1.25vw,18px);
+  --t-small:15px;
+  --t-ui:16px;
+
+  /* griglia e ritmo */
+  --max:1312px;
+  --pad:clamp(16px,4.4vw,64px);
+  --gap:clamp(16px,2.2vw,32px);
+  --sezione:clamp(88px,10.5vw,152px);
+  --nav-h:72px;
+
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 8px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--panna);color:var(--nero);
+  font-family:var(--f-testo);font-weight:300;font-size:var(--t-body);line-height:1.7;
+  font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;overflow-x:clip;
+}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+::selection{background:var(--cipria);color:var(--nero)}
+:focus-visible{outline:2px solid var(--nero);outline-offset:3px}
+.marrone :focus-visible,.nero :focus-visible,.piede :focus-visible{outline-color:var(--panna)}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+
+.sc{font-weight:700;font-style:normal;font-synthesis:none}
+.tm{white-space:nowrap}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:8px;top:-60px;z-index:100;min-height:44px;display:inline-flex;align-items:center;background:var(--nero);color:var(--panna);padding:12px 16px;font:500 var(--t-ui)/1 var(--f-titoli);text-decoration:none}
+.skip:focus{top:8px}
+
+/* ---------- tipografia ---------- */
+.h2,.h3,.display{font-family:var(--f-titoli);font-weight:400;color:inherit;text-wrap:balance;font-variant-numeric:lining-nums}
+.display{font-size:var(--t-display);line-height:1.04;letter-spacing:-.03em}
+.h2{font-size:var(--t-h2);line-height:1.06;letter-spacing:-.028em}
+.h3{font-size:var(--t-h3);line-height:1.2;letter-spacing:-.015em}
+/* il ® nei titoli: piccolo e in apice */
+.h2 .r,.h3 .r{font-size:.5em;vertical-align:super;line-height:0;letter-spacing:0;margin-left:.04em}
+.lead{font-size:var(--t-lead);line-height:1.55;font-weight:300}
+.testo p+p{margin-top:1.1em}
+.testo{max-width:62ch}
+.ui{font-family:var(--f-titoli);font-size:var(--t-ui);font-weight:500;line-height:1.4;letter-spacing:0}
+.nota{font-family:var(--f-titoli);font-size:var(--t-small);font-weight:400;line-height:1.5}
+.claim{font-family:var(--f-testo);font-weight:400;font-size:clamp(24px,2.2vw,30px);line-height:1.2;letter-spacing:0}
+
+/* link di testo: sottolineatura sottile e distante */
+.link{
+  font-family:var(--f-titoli);font-weight:500;font-size:var(--t-ui);
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.32em;
+  text-decoration-color:currentColor;display:inline-flex;align-items:center;min-height:44px;
+  transition:text-underline-offset .3s var(--ease);
+}
+.link:hover{text-underline-offset:.5em}
+.testo a:not(.link){text-decoration-thickness:1px;text-underline-offset:.22em}
+
+/* ---------- griglia ---------- */
+.wrap{width:100%;max-width:calc(var(--max) + 2*var(--pad));margin-inline:auto;padding-inline:var(--pad)}
+.griglia{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+
+/* ---------- sezioni ---------- */
+.sez{padding-block:var(--sezione)}
+.panna{background:var(--panna);color:var(--nero)}
+.sabbia{background:var(--sabbia);color:var(--nero)}
+.marrone{background:var(--marrone);color:var(--panna)}
+.nero{background:var(--nero);color:var(--panna)}
+.marrone ::selection,.nero ::selection{background:var(--cipria);color:var(--nero)}
+
+/* ---------- pulsanti ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+  min-height:48px;padding:12px 26px;border:1px solid var(--nero);border-radius:0;
+  font-family:var(--f-titoli);font-size:var(--t-ui);font-weight:500;line-height:1.2;letter-spacing:0;
+  text-decoration:none;cursor:pointer;background:transparent;color:var(--nero);
+  transition:background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease);
+}
+.btn:hover{background:var(--nero);color:var(--panna)}
+.btn-pieno{background:var(--nero);color:var(--panna)}
+.btn-pieno:hover{background:var(--marrone);border-color:var(--marrone);color:var(--panna)}
+.marrone .btn,.nero .btn{border-color:var(--panna);color:var(--panna)}
+.marrone .btn:hover,.nero .btn:hover{background:var(--panna);color:var(--nero)}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:var(--panna);border-bottom:1px solid transparent;transition:border-color .3s var(--ease)}
+.nav.staccata{border-bottom-color:var(--linea)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:var(--nav-h)}
+.nav-logo{display:inline-flex;align-items:center;min-height:44px;transition:opacity .35s var(--ease),visibility .35s}
+.nav-logo img{width:clamp(150px,13vw,184px);height:auto;margin-left:calc(-1 * clamp(150px,13vw,184px) * 63 / 3200)}
+/* in home il logo piccolo compare quando la testata esce dallo schermo (solo con JS) */
+.js .home .nav-logo{opacity:0;visibility:hidden}
+.js .home .nav.con-logo .nav-logo{opacity:1;visibility:visible}
+.nav-voci{display:flex;align-items:center;gap:clamp(18px,2.2vw,34px)}
+.nav-voci a{font-family:var(--f-titoli);font-size:var(--t-ui);font-weight:400;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.4em;text-decoration-thickness:1px}
+.nav-voci a:hover,.nav-voci a[aria-current="page"]{text-decoration-line:underline}
+.nav-voci .sep{width:1px;height:18px;background:var(--linea)}
+.lingua{display:inline-flex;align-items:center;gap:2px}
+.lingua a{min-width:32px;justify-content:center}
+.lingua a[aria-current="page"]{text-decoration:none;font-weight:500}
+.lingua a:not([aria-current]){color:var(--marrone)}
+.nav-tel{display:none}
+.nav-menu-btn{display:none}
+
+@media (max-width:960px){
+  :root{--nav-h:64px}
+  .nav .wrap{flex-wrap:wrap;gap:0 16px}
+  .nav-tel{display:flex;align-items:center;gap:4px;margin-left:auto}
+  .nav-tel .btn{min-height:44px;padding:10px 18px}
+  .nav-menu-btn{display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:center;padding:0 4px;background:none;border:0;font-family:var(--f-titoli);font-size:var(--t-ui);font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:1px}
+  /* senza JS: le voci stanno in linea sotto il logo */
+  .nav-voci{order:3;width:100%;flex-wrap:wrap;gap:0 20px;padding-bottom:8px}
+  .nav-voci .sep{display:none}
+  /* con JS: menu che si apre sotto la barra */
+  .js .nav-voci{display:none}
+  .js .nav.aperta .nav-voci{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:8px 0 24px;border-top:1px solid var(--linea)}
+  .js .nav.aperta .nav-voci a{font-size:22px;min-height:52px;font-weight:400;letter-spacing:-.01em}
+  .js .nav.aperta .lingua{margin-top:8px}
+  .js .nav.aperta .lingua a{font-size:var(--t-ui);min-height:44px}
+}
+@media (max-width:960px){
+  /* in home la testata fa da logo: «Prenota» compare solo quando compare il logo piccolo */
+  .js .home .nav-tel .btn{display:none}
+  .js .home .nav.con-logo .nav-tel .btn{display:inline-flex}
+}
+@media (max-width:420px){
+  .nav-logo img{width:136px}
+}
+
+/* ---------- hero ---------- */
+.hero{padding-top:clamp(20px,3vw,40px);padding-bottom:0}
+.testata{margin:0}
+/* il PNG ha margini trasparenti (63/3200 a sinistra, 56/3200 a destra): la scritta tocca i bordi della colonna */
+.testata img{width:calc(100% * 3200 / 3081);max-width:none;margin-left:calc(-100% * 63 / 3081);height:auto;margin-block:calc(-100% * 47 / 3081) calc(-100% * 47 / 3081)}
+.hero-corpo{margin-top:clamp(28px,4vw,56px);align-items:start;row-gap:32px}
+.hero-testo{grid-column:1 / span 5;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding-top:clamp(8px,1vw,16px)}
+.hero-frase{font-family:var(--f-titoli);font-weight:400;font-size:clamp(24px,2.3vw,34px);line-height:1.3;letter-spacing:-.02em;max-width:22ch}
+.hero-prenota{margin-top:0}
+.hero-prenota .nota{color:var(--marrone);margin-bottom:12px}
+.citta{display:flex;flex-wrap:wrap;gap:8px}
+.citta .btn{min-width:124px}
+.hero-foto{grid-column:6 / -1;margin:0;aspect-ratio:3 / 2;overflow:hidden;background:var(--sabbia)}
+.hero-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+
+/* l'unico momento di movimento: la foto si apre dal basso */
+@media (prefers-reduced-motion:no-preference){
+  .hero-foto img{animation:apri 1.4s var(--ease) .15s both}
+  @keyframes apri{from{clip-path:inset(100% 0 0 0);transform:scale(1.04)}to{clip-path:inset(0 0 0 0);transform:none}}
+}
+
+@media (max-width:960px){
+  .hero-testo{grid-column:1 / -1}
+  .hero-foto{grid-column:1 / -1}
+}
+@media (max-width:640px){
+  .hero + .manifesto{padding-top:64px}
+  .hero-corpo{row-gap:40px}
+  .hero-foto{margin-inline:calc(-1 * var(--pad));aspect-ratio:4 / 3}
+  .hero-foto img{object-position:58% 50%}
+  .citta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .citta .btn{min-width:0;width:100%;padding-inline:8px}
+}
+
+/* ---------- manifesto ---------- */
+.hero + .manifesto{padding-top:clamp(72px,8vw,120px)}
+.manifesto .h2{grid-column:1 / span 5;position:sticky;top:calc(var(--nav-h) + 32px);align-self:start}
+.manifesto .testo{grid-column:7 / span 6}
+.manifesto .claim{margin-top:clamp(56px,6vw,96px);font-size:clamp(32px,3.4vw,48px);line-height:1.1;font-weight:300}
+@media (max-width:960px){
+  .manifesto .h2,.manifesto .testo{grid-column:1 / -1}
+  .manifesto .h2{position:static}
+  .manifesto .testo{margin-top:32px}
+}
+
+/* ---------- il tuo SPAZIO CORPO: scelta della città e discipline ---------- */
+.allenati-testa{row-gap:0}
+.allenati-testa .h2,.scelta{grid-column:1 / span 7;justify-self:start}
+.scelta{margin-top:clamp(24px,2.6vw,36px)}
+.scelta .ui{margin-bottom:12px}
+.scelta-btn{display:flex;flex-wrap:wrap;gap:8px}
+.scelta-btn button[aria-pressed="true"]{background:var(--nero);color:var(--panna)}
+.scelta-wa{margin-top:10px;min-height:44px}
+.scelta-wa .link{font-size:17px}
+.discipline{margin-top:clamp(48px,5vw,72px);row-gap:56px}
+.disc{grid-column:span 4;transition:opacity .4s var(--ease)}
+.disc-foto{aspect-ratio:4 / 5;overflow:hidden;background:var(--panna);margin-bottom:24px}
+.disc-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:opacity .45s var(--ease),filter .45s var(--ease)}
+.disc .h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--linea)}
+.disc-sotto{font-family:var(--f-titoli);font-size:var(--t-small);font-weight:400;color:var(--marrone);margin-top:6px}
+/* su sabbia il sottotitolo marrone sale a 16px e 500, per leggersi bene */
+.sabbia .disc-sotto{font-size:var(--t-ui);font-weight:500}
+/* GYROTONIC® protagonista: grande a sinistra, Pilates e Yoga più piccoli, appoggiati alla stessa base */
+@media (min-width:961px){
+  .discipline{align-items:end}
+  .disc:first-child{grid-column:1 / span 6}
+  .disc:nth-child(2),.disc:nth-child(3){grid-column:span 3}
+  .disc:nth-child(n+2) .disc-foto{aspect-ratio:3 / 4}
+  /* Pilates e Yoga hanno la stessa altezza di testo: le due foto piccole stanno sulla stessa linea */
+  .disc:nth-child(n+2) p.testo{min-height:calc(2em * 1.7)}
+}
+.disc p.testo{margin-top:14px;max-width:34ch}
+/* disciplina non disponibile nella città scelta: la foto si spegne, il testo resta leggibile */
+.disc.fuori .disc-foto img{opacity:.28;filter:grayscale(1)}
+.disc.fuori .h3,.disc.fuori p{color:var(--marrone)}
+.disc.dentro .h3{border-top:2px solid var(--nero);padding-top:13px}
+@media (max-width:960px){
+  .allenati-testa .h2,.scelta{grid-column:1 / -1;justify-self:start}
+  .disc{grid-column:1 / -1}
+  .discipline{row-gap:64px}
+  .disc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--gap);align-items:start}
+  .disc-foto{margin-bottom:0;grid-row:span 3}
+  .disc .h3{margin-top:0}
+}
+@media (max-width:640px){
+  .disc{display:block}
+  .disc-foto{margin-bottom:20px;aspect-ratio:4 / 3}
+  .scelta{width:100%}
+  .scelta-btn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .scelta-btn button{min-width:0;padding-inline:8px}
+}
+
+/* ---------- sedi ---------- */
+.sedi-testa{align-items:start}
+.sedi-testa .h2{grid-column:1 / span 4}
+.sedi-foto{grid-column:5 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.sedi-foto figure{margin:0}
+.sedi-foto .cornice{aspect-ratio:4 / 5;overflow:hidden;background:var(--sabbia)}
+.sedi-foto img{width:100%;height:100%;object-fit:cover}
+.sedi-foto figcaption{margin-top:10px;color:var(--marrone)}
+.sedi-elenco{margin-top:clamp(56px,6vw,88px);border-bottom:1px solid var(--linea)}
+/* ogni sede è una riga: città, indirizzo, frase e link; le colonne cadono sotto le foto */
+.sede{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:start;padding-block:24px 20px;border-top:1px solid var(--linea)}
+.sede .h3{grid-column:1 / span 4}
+.sede dl{grid-column:5 / span 4;margin:0;padding-top:4px}
+.sede dt{font-family:var(--f-titoli);font-weight:500;font-size:var(--t-ui)}
+.sede dd{margin:0;font-family:var(--f-titoli);font-size:var(--t-ui);font-weight:400;color:var(--nero)}
+.sede .frase{grid-column:9 / -1;max-width:30ch;padding-top:2px}
+.sede .link{grid-column:9 / -1;justify-self:start}
+@media (max-width:960px){
+  .sedi-testa .h2,.sedi-foto{grid-column:1 / -1}
+  .sedi-foto{margin-top:36px}
+  .sede{grid-template-columns:minmax(0,1fr);row-gap:10px;padding-block:22px 16px}
+  .sede .h3,.sede dl,.sede .frase,.sede .link{grid-column:1 / -1}
+}
+
+/* ---------- Club ---------- */
+.club .club-testo{grid-column:1 / span 6}
+.club .club-foto{grid-column:8 / -1;align-self:start;margin:0;aspect-ratio:3 / 4;overflow:hidden;background:var(--panna)}
+.club .club-foto img{width:100%;height:100%;object-fit:cover}
+.club .lead{margin-top:28px;max-width:30ch}
+.club .testo{margin-top:20px}
+.elenco{margin-top:20px;border-bottom:1px solid var(--linea)}
+.elenco li{padding:14px 0;border-top:1px solid var(--linea);font-family:var(--f-titoli);font-size:17px;font-weight:400;line-height:1.45}
+.club .ui{margin-top:40px}
+.club .testo{max-width:none}
+.formule{display:flex;gap:0;margin-top:40px;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.formule li{flex:1;padding:14px 0;font-family:var(--f-titoli);font-size:20px;font-weight:400;letter-spacing:-.01em}
+.formule li+li{border-left:1px solid var(--linea);padding-left:18px}
+.club .link{margin-top:28px}
+@media (max-width:960px){
+  .club .club-testo,.club .club-foto{grid-column:1 / -1}
+  .club .club-foto{margin-top:48px;max-width:520px;aspect-ratio:4 / 3}
+}
+
+/* ---------- Lidia ---------- */
+.lidia .lidia-foto{grid-column:1 / span 5;margin:0;aspect-ratio:4 / 5;overflow:hidden;background:var(--nero)}
+.lidia .lidia-foto img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.lidia .lidia-testo{grid-column:7 / -1;align-self:end}
+.lidia .nome{font-family:var(--f-titoli);font-weight:400;font-size:var(--t-h3);line-height:1.2;letter-spacing:-.015em;margin-top:28px}
+.lidia .ruolo{font-family:var(--f-titoli);font-weight:400;font-size:var(--t-ui);margin-top:6px}
+.lidia .testo{margin-top:20px;max-width:52ch}
+.citazione{margin-top:clamp(40px,4.4vw,64px);padding-top:28px;border-top:1px solid var(--linea-chiara);max-width:40em}
+.citazione p{font-family:var(--f-testo);font-style:italic;font-weight:300;font-size:clamp(20px,1.7vw,24px);line-height:1.5;text-wrap:pretty}
+.citazione footer{margin-top:16px;font-family:var(--f-titoli);font-size:var(--t-small);font-weight:500}
+@media (max-width:960px){
+  .lidia .lidia-foto,.lidia .lidia-testo{grid-column:1 / -1}
+  .lidia .lidia-foto{max-width:520px}
+  .lidia .lidia-testo{margin-top:48px}
+}
+@media (max-width:640px){
+  .lidia .lidia-foto{margin-inline:calc(-1 * var(--pad));max-width:none}
+}
+
+/* ---------- Guest Trainer ---------- */
+.guest .h2,.guest .guest-testo{grid-column:1 / span 7}
+.guest .guest-testo{margin-top:24px}
+.guest .link{margin-top:20px}
+@media (max-width:960px){
+  .guest .h2,.guest .guest-testo{grid-column:1 / -1}
+}
+
+/* ---------- riga discreta verso hotel e trainer ---------- */
+.collabora{padding-block:28px;border-top:1px solid var(--linea)}
+.collabora .wrap{display:flex;flex-wrap:wrap;align-items:center;column-gap:28px;row-gap:4px}
+.collabora p{font-family:var(--f-titoli);font-size:var(--t-ui);font-weight:400;margin-right:auto}
+.collabora nav{display:flex;flex-wrap:wrap;column-gap:28px}
+
+/* ---------- footer ---------- */
+.piede{padding-top:clamp(64px,7vw,104px);padding-bottom:40px}
+.piede a{text-decoration:none}
+.piede a:hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+.piede .griglia{align-items:start}
+.piede-logo{grid-column:1 / span 4}
+/* il PNG ha margini trasparenti: si sposta perché la scritta parta a filo del testo e alla sua altezza */
+.piede-logo img{width:280px;max-width:100%;margin-left:-5px;margin-top:12px}
+.piede-col{grid-column:span 4;font-family:var(--f-titoli);font-size:var(--t-ui);font-weight:400;line-height:1.5}
+.piede-col li,.piede-col li a{min-height:44px;display:flex;align-items:center}
+.piede-col li{padding:0}
+.piede-col .ui{margin-bottom:10px;font-weight:500}
+.piede-fondo{margin-top:clamp(56px,6vw,88px);padding-top:20px;border-top:1px solid var(--linea-chiara);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;font-family:var(--f-titoli);font-size:var(--t-small)}
+.piede .lingua a:not([aria-current]){color:var(--panna)}
+.piede .lingua a{min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:960px){
+  .piede .griglia{row-gap:40px}
+  .piede-logo{grid-column:1 / -1}
+  .piede-col{grid-column:span 6}
+}
+@media (max-width:640px){
+  .piede-col{grid-column:1 / -1}
+}
+
+/* ==========================================================================
+   Pagine hotel e trainer: componenti condivisi
+   ========================================================================== */
+
+/* hero delle due pagine: stessa composizione. Titolo e pulsante insieme in basso a sinistra,
+   a filo con la base della foto verticale 4:5 a destra */
+.pag-hero{padding-top:clamp(32px,5vw,72px);padding-bottom:clamp(64px,8vw,120px)}
+.pag-hero .griglia{align-items:end;row-gap:40px}
+.pag-hero-testo{grid-column:1 / span 7;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(28px,3vw,40px)}
+.pag-hero .display{font-size:var(--t-hero);line-height:1.03;max-width:14ch}
+.pag-hero-azione{margin:0}
+.pag-hero-foto{grid-column:8 / -1;margin:0;aspect-ratio:4 / 5;overflow:hidden;background:var(--sabbia)}
+.pag-hero-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+/* trainer: Lidia al centro del taglio verticale */
+.trainer .pag-hero-foto img{object-position:47% 55%}
+@media (prefers-reduced-motion:no-preference){
+  .pag-hero-foto img{animation:apri 1.4s var(--ease) .15s both}
+}
+/* dopo la hero la sezione successiva non aggiunge altro respiro sopra */
+.pag-hero + .sez{padding-top:0}
+@media (max-width:960px){
+  .pag-hero-testo,.pag-hero-foto{grid-column:1 / -1}
+  .pag-hero-foto{max-width:560px}
+}
+@media (max-width:640px){
+  .pag-hero-foto{margin-inline:calc(-1 * var(--pad));max-width:none}
+  .pag-hero-azione,.pag-hero-azione .btn{width:100%}
+}
+
+/* Come funziona: tre passi su una linea sottile, il numero piccolo in marrone */
+.passi{margin-top:clamp(48px,5vw,72px);row-gap:48px}
+.passi li{grid-column:span 4;border-top:1px solid var(--linea);padding-top:20px}
+.passo-n{display:block;font-family:var(--f-titoli);font-size:var(--t-small);font-weight:400;color:var(--marrone);font-variant-numeric:tabular-nums;margin-bottom:28px}
+.passi .h3{margin-bottom:12px}
+.passi p{max-width:34ch}
+/* «Be Our Guest» resta in Poppins anche come titolo del passo, alla stessa altezza di riga degli altri */
+.passo-claim{font-family:var(--f-testo);font-weight:400;font-size:var(--t-h3);line-height:1.2;letter-spacing:0}
+@media (max-width:960px){
+  .passi li{grid-column:1 / -1}
+  .passi{row-gap:36px}
+  .passo-n{margin-bottom:16px}
+}
+
+/* chiusura su marrone (Parliamone, Raccontaci di te): titolo a sinistra, testo e azioni a destra */
+/* texture Bagliore del brand book (p. 24, corretta da Daniela il 10/11: anche per il sito). Solo come fondo astratto, mai al posto di una foto */
+.chiusura.marrone{background:var(--marrone) url(texture/tx-bagliore_marrone_scuro.jpg) 50% 50% / cover no-repeat}
+.chiusura .griglia{align-items:start;row-gap:28px}
+.chiusura .h2{grid-column:1 / span 6}
+.chiusura-testo{grid-column:7 / -1}
+.chiusura .lead{max-width:34ch}
+.chiusura-azioni{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.btn-chiaro{background:var(--panna);border-color:var(--panna);color:var(--nero)}
+.marrone .btn-chiaro{color:var(--nero)}
+.marrone .btn-chiaro:hover{background:transparent;color:var(--panna)}
+@media (max-width:960px){
+  .chiusura .h2,.chiusura-testo{grid-column:1 / -1}
+}
+@media (max-width:640px){
+  .chiusura-azioni .btn{width:100%}
+}
+
+/* ==========================================================================
+   Pagina trainer (body.trainer)
+   ========================================================================== */
+
+/* Chi cerchiamo: foto 4:5 a sinistra; titolo e testo come un blocco unico, a filo con la base della foto */
+.trainer .tr-chi .griglia{align-items:end}
+.trainer .tr-chi-foto{grid-column:1 / span 5;margin:0;aspect-ratio:4 / 5;overflow:hidden;background:var(--sabbia)}
+.trainer .tr-chi-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.trainer .tr-chi-testo{grid-column:7 / -1}
+.trainer .tr-chi .testo{margin-top:clamp(28px,3vw,40px)}
+.trainer .tr-chi .lead{max-width:34ch}
+.trainer .tr-chi .testo p+p{margin-top:1.4em;max-width:46ch}
+@media (max-width:960px){
+  .trainer .tr-chi-foto,.trainer .tr-chi-testo{grid-column:1 / -1}
+  .trainer .tr-chi-foto{order:2;margin-top:48px;max-width:520px}
+}
+@media (max-width:640px){
+  .trainer .tr-chi-foto{margin-inline:calc(-1 * var(--pad));max-width:none}
+}
+
+/* Discipline che cerchiamo: quattro colonne con la linea sottile sopra */
+.trainer .tr-disc-elenco{margin-top:clamp(48px,5vw,72px);row-gap:40px}
+.trainer .tr-disc-elenco li{grid-column:span 3;border-top:1px solid var(--linea);padding-top:20px}
+.trainer .tr-disc-elenco .disc-sotto{margin-top:8px;max-width:30ch}
+/* «Altre discipline» non ha sottotitolo: la frase è testo corpo */
+.trainer .tr-disc-testo{margin-top:10px;max-width:32ch}
+@media (max-width:960px){
+  .trainer .tr-disc-elenco li{grid-column:span 6}
+}
+@media (max-width:640px){
+  .trainer .tr-disc-elenco{row-gap:0}
+  .trainer .tr-disc-elenco li{grid-column:1 / -1;padding-block:20px 24px}
+  .trainer .tr-disc-elenco li:last-child{border-bottom:1px solid var(--linea)}
+}
+
+/* ==========================================================================
+   Pagina hotel (body.pagina-hotel)
+   ========================================================================== */
+
+/* Cosa portiamo: filo sottile dentro la colonna, non da bordo a bordo */
+.ho-cosa .griglia::before{content:'';grid-column:1 / -1;border-top:1px solid var(--linea);margin-bottom:clamp(40px,4.4vw,64px)}
+.ho-cosa .h2{grid-column:1 / span 5}
+.ho-cosa .testo{grid-column:7 / span 6}
+.ho-cosa .lead+p{margin-top:1.4em}
+@media (max-width:960px){
+  .ho-cosa .h2,.ho-cosa .testo{grid-column:1 / -1}
+  .ho-cosa .testo{margin-top:28px}
+}
+
+/* Formati: righe alternate foto e testo, il testo sempre a filo con la base della foto */
+.ho-h3{font-family:var(--f-titoli);font-weight:400;font-size:clamp(28px,2.6vw,38px);line-height:1.1;letter-spacing:-.022em;text-wrap:balance}
+.ho-formato{margin-top:clamp(56px,6.4vw,96px);align-items:end;row-gap:28px}
+.ho-formato-foto{grid-column:1 / span 6;margin:0;aspect-ratio:4 / 5;overflow:hidden;background:var(--panna)}
+.ho-formato-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.ho-formato-testo{grid-column:8 / -1;border-top:1px solid var(--linea);padding-top:20px}
+.ho-formato-testo .disc-sotto{margin-top:8px}
+.ho-formato-testo .testo{margin-top:24px;max-width:44ch}
+/* seconda riga: foto più piccola a destra, testo a sinistra */
+.ho-formato-inv .ho-formato-foto{grid-column:8 / -1;grid-row:1;aspect-ratio:3 / 4}
+.ho-formato-inv .ho-formato-testo{grid-column:1 / span 5;grid-row:1}
+@media (max-width:960px){
+  .ho-formato .ho-formato-foto,.ho-formato .ho-formato-testo,
+  .ho-formato-inv .ho-formato-foto,.ho-formato-inv .ho-formato-testo{grid-column:1 / -1;grid-row:auto}
+  .ho-formato-foto,.ho-formato-inv .ho-formato-foto{max-width:560px;aspect-ratio:4 / 5}
+}
+@media (max-width:640px){
+  .ho-formato-foto,.ho-formato-inv .ho-formato-foto{aspect-ratio:4 / 3}
+  .ho-formato-inv .ho-formato-foto img{object-position:50% 60%}
+  /* Residency: il taglio orizzontale tiene la testa di Lidia */
+  .ho-formato:not(.ho-formato-inv) .ho-formato-foto img{object-position:50% 38%}
+}
+
+/* Un esempio: il Club. Titolo e frase in una colonna; sotto, foto più piccola e strutture a filo della sua base */
+.ho-club .h2{grid-column:1 / span 7}
+.ho-club .lead{grid-column:1 / span 6;margin-top:24px;max-width:40ch}
+.ho-elenco{margin-top:clamp(56px,6vw,96px);align-items:end;row-gap:40px}
+.ho-elenco-foto{grid-column:1 / span 5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.ho-elenco-foto figure{margin:0}
+.ho-elenco-foto .cornice{aspect-ratio:4 / 5;overflow:hidden;background:var(--panna)}
+.ho-elenco-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.ho-elenco-foto figcaption{margin-top:10px;color:var(--marrone)}
+.ho-elenco-testo{grid-column:7 / -1;padding-bottom:34px}
+.strutture{margin-top:24px;border-bottom:1px solid var(--linea)}
+.strutture li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,6fr);column-gap:var(--gap);padding:18px 0;border-top:1px solid var(--linea);font-family:var(--f-titoli);font-size:17px;line-height:1.45}
+.s-nome{font-weight:500}
+.s-citta{font-weight:400}
+.s-via{font-weight:400;color:var(--marrone)}
+@media (max-width:960px){
+  .ho-club .h2,.ho-club .lead,.ho-elenco-foto,.ho-elenco-testo{grid-column:1 / -1}
+  .ho-elenco-foto{max-width:560px}
+  .ho-elenco-testo{padding-bottom:0}
+}
+@media (max-width:640px){
+  .strutture li{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}
+  .s-via{grid-column:1 / -1}
+}
+
+/* ==========================================================================
+   v9 · FEDELE AI MOCKUP DI DANIELA (10/11)
+   --------------------------------------------------------------------------
+   Tutto ciò che segue vale per le pagine con body.v9 (oggi le tre italiane).
+   Le regole v8 sopra restano solo per le pagine en/ finché non passano a v9:
+   quando anche le pagine en/ hanno body.v9 e le classi nuove, i blocchi v8
+   di hero/testata, manifesto, discipline, sedi, club, lidia, guest, collabora,
+   piede, pag-hero, tr-*, ho-* si possono togliere.
+   - Header/hero su fondo scuro con le texture Bagliore del brand book (solo fondo, cover).
+   - Nav chiara sopra l'hero; con JS diventa nera quando si scorre.
+   - Titoli Inter a due pesi: parte in <strong> 700, resto 300.
+   - Etichette piccole in maiuscolo spaziato (12-13px, solo dove il contrasto è alto).
+   - Card uguali in griglia: foto con lo stesso formato, riquadro panna sotto.
+   - Pulsanti rettangolari a contorno sottile, testo maiuscolo spaziato; pieni panna su scuro.
+   - Larghezza utile 1120px come nel mockup.
+   ========================================================================== */
+
+.v9{
+  --max:1120px;
+  --sezione:clamp(80px,9vw,128px);
+  --t-body:clamp(16px,1.15vw,17px);
+  --t-t2:clamp(32px,3.4vw,48px);
+  --t-hero-t:clamp(36px,4.4vw,60px);
+  --t-card:clamp(20px,1.6vw,22px);
+  --t-et:12px;
+  --nav-h:76px;
+  font-size:var(--t-body);
+}
+html:has(body.v9){scroll-padding-top:calc(76px + 8px)}
+
+/* ---------- etichette in maiuscolo spaziato (eccezione dichiarata: 12-13px, contrasto alto) ---------- */
+.v9 .etichetta{font-family:var(--f-titoli);font-size:var(--t-et);font-weight:500;line-height:1.4;letter-spacing:.16em;text-transform:uppercase}
+
+/* ---------- titoli a due pesi ---------- */
+.v9 .t2{font-family:var(--f-titoli);font-size:var(--t-t2);font-weight:300;line-height:1.08;letter-spacing:-.022em;text-wrap:balance;color:inherit}
+.v9 .t2 strong{font-weight:700;letter-spacing:-.025em}
+.v9 .t-piccolo{font-family:var(--f-titoli);font-size:clamp(19px,1.5vw,21px);font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.v9 .r{font-size:.5em;vertical-align:super;line-height:0;letter-spacing:0;margin-left:.04em}
+.v9 .testo{max-width:58ch}
+.v9 .testo p+p{margin-top:1.1em}
+.v9 .claim{font-family:var(--f-testo);font-weight:500;font-size:var(--t-body);line-height:1.5;margin-top:1.4em}
+
+/* ---------- pulsanti ---------- */
+.v9 .btn{
+  min-height:48px;padding:14px 28px;border:1px solid var(--nero);
+  font-family:var(--f-titoli);font-size:13px;font-weight:500;line-height:1.2;letter-spacing:.16em;text-transform:uppercase;
+  background:transparent;color:var(--nero);
+}
+.v9 .btn:hover{background:var(--nero);color:var(--panna);border-color:var(--nero)}
+.v9 .scuro .btn,.v9 .marrone .btn,.v9 .nav .btn{border-color:var(--panna);color:var(--panna);background:transparent}
+.v9 .scuro .btn:hover,.v9 .marrone .btn:hover,.v9 .nav .btn:hover{background:var(--panna);color:var(--nero)}
+.v9 .scuro .btn-chiaro{background:var(--panna);border-color:var(--panna);color:var(--nero)}
+.v9 .scuro .btn-chiaro:hover{background:transparent;color:var(--panna)}
+.v9 .link-chiaro{font-family:var(--f-titoli);font-size:var(--t-small);font-weight:400;color:var(--panna);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;display:inline-flex;align-items:center;min-height:44px}
+.v9 .azioni{margin-top:28px}
+
+/* ---------- fondi ---------- */
+.v9 .scuro{background-color:var(--nero);color:var(--panna)}
+.v9 .scuro :focus-visible,.v9 .nav :focus-visible,.v9 .piede-v9 :focus-visible,.v9 .riga-collabora :focus-visible{outline-color:var(--panna)}
+/* texture Bagliore: la velatura nera a sinistra tiene il testo sopra AA; la luce resta visibile a destra e in basso */
+.v9 .tx-marrone-scuro{background-image:linear-gradient(90deg,rgba(14,13,12,.55) 0%,rgba(14,13,12,.25) 45%,rgba(14,13,12,0) 75%),url(texture/tx-bagliore_marrone_scuro.jpg);background-size:cover,cover;background-position:0 0,70% 62%;background-repeat:no-repeat}
+.v9 .tx-marrone-caldo{background-image:linear-gradient(90deg,rgba(14,13,12,.6) 0%,rgba(14,13,12,.3) 45%,rgba(14,13,12,0) 75%),url(texture/tx-bagliore_marrone_caldo.jpg);background-size:cover,cover;background-position:0 0,50% 62%;background-repeat:no-repeat}
+.v9 .tx-sabbia{background-image:linear-gradient(90deg,rgba(14,13,12,.6) 0%,rgba(14,13,12,.3) 50%,rgba(14,13,12,0) 100%),url(texture/tx-bagliore_sabbia.jpg);background-size:cover,cover;background-position:0 0,50% 85%;background-repeat:no-repeat}
+.v9 .tx-sage{background-image:linear-gradient(90deg,rgba(14,13,12,.6) 0%,rgba(14,13,12,.35) 50%,rgba(14,13,12,.05) 100%),url(texture/tx-bagliore_sage_alto.jpg);background-size:cover,cover;background-position:0 0,50% 62%;background-repeat:no-repeat}
+
+/* ---------- nav ---------- */
+.v9 .nav{position:absolute;top:0;left:0;right:0;background:transparent;color:var(--panna);border-bottom:1px solid transparent;transition:background-color .35s var(--ease),border-color .35s var(--ease)}
+.js .v9 .nav{position:fixed}
+.v9 .nav.staccata,.v9 .nav.aperta{background:var(--nero);border-bottom-color:rgba(248,241,233,.12)}
+.v9 .nav.aperta{transition:none}
+.v9 .nav .wrap{min-height:var(--nav-h)}
+.v9 .nav-logo{opacity:1;visibility:visible}
+.v9 .nav-logo img{width:clamp(140px,11vw,160px);margin-left:calc(-1 * clamp(140px,11vw,160px) * 63 / 3200)}
+.v9 .nav-voci{gap:clamp(16px,2vw,28px)}
+.v9 .nav-voci a{font-family:var(--f-titoli);font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--panna)}
+.v9 .nav-voci .nav-btn{border:1px solid var(--panna);padding:0 16px;min-height:44px;text-decoration:none}
+.v9 .nav-voci .nav-btn:hover{background:var(--panna);color:var(--nero);text-decoration:none}
+.v9 .nav-voci .nav-btn[aria-current="page"]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.4em}
+.v9 .nav-voci .nav-btn[aria-current="page"]:hover{text-decoration:none}
+.v9 .lingua{gap:0}
+.v9 .lingua a{letter-spacing:.08em;min-width:44px}
+.v9 .lingua a:not([aria-current]){color:var(--panna);opacity:1}
+.v9 .lingua a[aria-current="page"]{text-decoration:underline;text-underline-offset:.4em}
+.v9 .nav-menu-btn{color:var(--panna);font-family:var(--f-titoli);font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+@media (max-width:960px){
+  .v9{--nav-h:64px}
+  .v9 .nav-tel .btn{min-height:44px;padding:10px 16px}
+  .v9 .nav-logo,.v9 .nav-tel{min-height:var(--nav-h)}
+  .v9 .nav-voci{gap:4px 20px;padding-bottom:12px}
+  .js .v9 .nav.aperta .nav-voci{border-top-color:rgba(248,241,233,.18);gap:4px;padding-bottom:28px}
+  .js .v9 .nav.aperta .nav-voci a{font-size:15px;min-height:48px;letter-spacing:.16em}
+  .js .v9 .nav.aperta .nav-voci .nav-btn{margin-top:8px;padding:0 18px}
+  .js .v9 .nav.aperta .lingua{margin-top:12px}
+}
+@media (max-width:420px){
+  .v9 .nav-logo img{width:128px}
+}
+
+/* ---------- hero scuro ---------- */
+.v9 .hero-scuro{position:relative;display:flex;align-items:flex-end;min-height:min(880px,100svh);padding-top:calc(var(--nav-h) + 64px);padding-bottom:clamp(64px,8vw,112px)}
+.v9 .hero-scuro .wrap{width:100%}
+.v9 .hero-logo{margin:0;line-height:0}
+/* il PNG ha margini trasparenti (63/3200 a sinistra): la scritta parte a filo della colonna */
+.v9 .hero-logo img{width:clamp(280px,42vw,600px);height:auto;max-width:calc(100% + 2%);margin-left:calc(-1 * clamp(280px,42vw,600px) * 63 / 3200)}
+.v9 .hero-frase{margin-top:clamp(24px,2.6vw,36px);font-family:var(--f-testo);font-weight:300;font-size:clamp(19px,1.7vw,24px);line-height:1.45;max-width:26ch}
+.v9 .hero-prenota{margin-top:clamp(32px,3.4vw,48px)}
+.v9 .hero-prenota .etichetta{margin-bottom:12px}
+.v9 .citta{display:flex;flex-wrap:wrap;gap:12px}
+.v9 .citta .btn{min-width:128px}
+/* hotel e trainer: etichetta, titolo grande, pulsante pieno panna */
+.v9 .hero-pag{min-height:min(680px,90svh)}
+.v9 .hero-titolo{margin-top:16px;font-family:var(--f-titoli);font-weight:700;font-size:var(--t-hero-t);line-height:1.06;letter-spacing:-.03em;max-width:17ch;text-wrap:balance}
+.v9 .hero-pag .hero-titolo{max-width:24ch}
+.v9 .hero-azione{margin-top:clamp(28px,3vw,40px)}
+@media (max-width:640px){
+  .v9 .hero-scuro{min-height:auto;padding-top:calc(var(--nav-h) + 120px);padding-bottom:56px}
+  .p-home .hero-scuro{min-height:min(720px,100svh)}
+  .v9 .hero-logo img{width:calc(100% * 3200 / 3081);max-width:none;margin-left:calc(-100% * 63 / 3081)}
+  .v9 .citta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .v9 .citta .btn{min-width:0;width:100%;padding-inline:6px;letter-spacing:.1em}
+  .v9 .hero-azione .btn{width:100%}
+  /* su telefono la luce del Bagliore resta in basso, sotto il testo */
+  .v9 .tx-marrone-scuro,.v9 .tx-sabbia,.v9 .tx-sage{background-position:0 0,72% 70%}
+  .v9 .hero-scuro.tx-sabbia{background-image:linear-gradient(180deg,rgba(14,13,12,.5) 0%,rgba(14,13,12,.62) 100%),url(texture/tx-bagliore_sabbia.jpg)}
+}
+
+/* ---------- sezioni a due colonne: titolo a sinistra, testo a destra ---------- */
+.v9 .due-col .griglia{align-items:start;row-gap:28px}
+.v9 .due-col .t2{grid-column:1 / span 5}
+.v9 .due-col .testo{grid-column:7 / -1}
+@media (max-width:960px){
+  .v9 .due-col .t2,.v9 .due-col .testo{grid-column:1 / -1}
+}
+
+/* ---------- Il tuo SPAZIO CORPO: testa con la scelta della città ---------- */
+.v9 .testa-sez{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 40px}
+.v9 .scelta{margin:0}
+.v9 .scelta-dom{font-family:var(--f-titoli);font-size:var(--t-small);font-weight:400;margin-bottom:12px}
+.v9 .scelta-btn{display:flex;flex-wrap:wrap;gap:12px}
+.v9 .scelta-btn .btn{min-width:120px}
+.v9 .scelta-btn button[aria-pressed="true"]{background:var(--nero);color:var(--panna)}
+.v9 .scelta-wa{margin-top:8px}
+.v9 .scelta-wa .link{font-size:var(--t-small)}
+
+/* gli stessi due pulsanti dell'hero, accanto al titolo della sezione */
+.v9 .prenota-sez{margin-top:0}
+@media (max-width:640px){.v9 .prenota-sez{width:100%}}
+
+/* ---------- card uguali: foto in alto, riquadro panna sotto ---------- */
+.v9 .card-griglia{display:grid;gap:var(--gap);margin-top:clamp(40px,4.4vw,56px);align-items:stretch}
+.v9 .card-griglia.tre{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v9 .card-griglia.due{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v9 .card{display:flex;flex-direction:column;background:var(--panna);transition:opacity .4s var(--ease)}
+.v9 .card-foto{aspect-ratio:4 / 5;overflow:hidden;background:var(--nero)}
+.v9 .card-griglia.due .card-foto{aspect-ratio:11 / 10}
+.v9 .card-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;transition:opacity .45s var(--ease),filter .45s var(--ease)}
+.v9 .card-corpo{flex:1;padding:24px 24px 32px}
+.v9 .card-corpo .etichetta{color:var(--marrone)}
+.v9 .card-t{margin-top:12px;font-family:var(--f-titoli);font-size:var(--t-card);font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.v9 .card-griglia.tre .card-t{text-transform:uppercase;letter-spacing:.01em}
+.v9 .card-corpo p:not(.etichetta){margin-top:10px;font-size:var(--t-small);line-height:1.6}
+/* card senza foto (Pilates, finché la foto non c'è): il testo resta sulla stessa linea delle altre */
+.v9 .card.senza-foto::before{content:'';aspect-ratio:4 / 5}
+@media (max-width:960px){.v9 .card.senza-foto::before{display:none}}
+/* scelta della città: la card fuori si spegne, quella dentro prende un filo nero */
+.v9 .card.fuori .card-foto img{opacity:.3;filter:grayscale(1)}
+.v9 .card.fuori .card-corpo{color:var(--marrone)}
+.v9 .card.dentro{outline:2px solid var(--nero);outline-offset:0}
+@media (max-width:960px){
+  .v9 .card-griglia.tre{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .v9 .card-griglia.tre,.v9 .card-griglia.due{grid-template-columns:minmax(0,1fr);gap:24px}
+  .v9 .card-foto,.v9 .card-griglia.due .card-foto{aspect-ratio:4 / 3}
+  .v9 .scelta{width:100%}
+  .v9 .scelta-btn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .v9 .scelta-btn .btn{min-width:0;padding-inline:6px;letter-spacing:.1em}
+}
+
+/* ---------- Le sedi: foto con città e struttura in basso, su una leggera sfumatura scura ---------- */
+.v9 .sedi-v9 > li{margin:0}
+.v9 .foto-card{position:relative;display:block;aspect-ratio:5 / 6;overflow:hidden;background:var(--nero);color:var(--bianco);text-decoration:none}
+.v9 .foto-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.v9 .foto-card::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,13,12,.85) 0%,rgba(14,13,12,.5) 35%,rgba(14,13,12,0) 60%)}
+.v9 .foto-card-testo{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;display:flex;flex-direction:column;gap:2px}
+.v9 .foto-card-t{font-family:var(--f-titoli);font-size:var(--t-card);font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.v9 .foto-card-s{font-family:var(--f-titoli);font-size:var(--t-small);font-weight:400;line-height:1.4}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .v9 .foto-card:hover img{transform:scale(1.03)}
+}
+.v9 .foto-card:focus-visible{outline:2px solid var(--nero);outline-offset:3px}
+@media (max-width:640px){
+  .v9 .sedi-v9{gap:16px}
+  .v9 .foto-card{aspect-ratio:4 / 3}
+}
+
+/* ---------- SPAZIO CORPO Club su scuro ---------- */
+.v9 .club-v9 .griglia{align-items:center;row-gap:40px}
+.v9 .club-testo{grid-column:1 / span 6}
+.v9 .club-testo > p{margin-top:16px;max-width:52ch}
+.v9 .club-testo .club-lead{margin-top:20px}
+.v9 .club-azione{grid-column:8 / -1}
+@media (max-width:960px){
+  .v9 .club-testo,.v9 .club-azione{grid-column:1 / -1}
+}
+
+/* ---------- The Founder su marrone ---------- */
+.v9 .founder .griglia{align-items:center;row-gap:40px}
+.v9 .founder-foto{grid-column:1 / span 5;margin:0;aspect-ratio:5 / 7;overflow:hidden;background:var(--nero)}
+.v9 .founder-foto img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.v9 .founder-testo{grid-column:7 / -1}
+.v9 .founder-ruolo{margin-top:24px;font-weight:500}
+.v9 .founder-testo > p:not(.founder-ruolo){margin-top:4px;max-width:52ch}
+.v9 .founder-cit{margin-top:clamp(32px,3.4vw,44px)}
+.v9 .founder-cit p{font-style:italic;font-weight:300;font-size:clamp(17px,1.4vw,19px);line-height:1.65;max-width:46ch}
+.v9 .founder-cit footer{margin-top:14px}
+@media (max-width:960px){
+  .v9 .founder-foto,.v9 .founder-testo{grid-column:1 / -1}
+  .v9 .founder-foto{max-width:480px}
+}
+@media (max-width:640px){
+  .v9 .founder-foto{aspect-ratio:4 / 5}
+}
+
+/* ---------- Come funziona: tre passi sulla linea, 01 02 03 ---------- */
+.v9 .passi-v9,.v9 .colonne-v9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px var(--gap);margin-top:clamp(40px,4.4vw,56px)}
+.v9 .colonne-v9.quattro{grid-template-columns:repeat(4,minmax(0,1fr))}
+.v9 .passi-v9 li,.v9 .colonne-v9 li{border-top:1px solid var(--linea);padding-top:16px}
+.v9 .passi-v9 .etichetta{display:block;color:var(--marrone);font-variant-numeric:tabular-nums}
+.v9 .passo-t{margin-top:12px;font-family:var(--f-titoli);font-size:clamp(18px,1.4vw,20px);font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.v9 .colonne-v9 .passo-t{margin-top:4px}
+.v9 .passi-v9 p,.v9 .colonne-v9 p{margin-top:8px;font-size:var(--t-small);line-height:1.6;max-width:34ch}
+@media (max-width:960px){
+  .v9 .colonne-v9.quattro{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .v9 .passi-v9,.v9 .colonne-v9,.v9 .colonne-v9.quattro{grid-template-columns:minmax(0,1fr);gap:28px}
+}
+
+/* ---------- hotel: esempio del Club e strutture ---------- */
+.v9 .blocco-piccolo{margin-top:clamp(56px,6vw,80px)}
+.v9 .blocco-piccolo > p{margin-top:12px;max-width:58ch}
+.v9 .strutture-v9{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin-top:24px}
+.v9 .strutture-v9 figure{margin:0}
+.v9 .cornice-v9{aspect-ratio:3 / 2;overflow:hidden;background:var(--sabbia)}
+.v9 .cornice-v9 img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.v9 .strutture-v9 figcaption{margin-top:10px;font-family:var(--f-titoli);font-size:var(--t-small);line-height:1.45}
+.v9 .strutture-v9 .s-nome{display:block;font-weight:600}
+@media (max-width:960px){
+  .v9 .strutture-v9{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .v9 .strutture-v9{grid-template-columns:minmax(0,1fr);gap:24px}
+}
+
+/* ---------- trainer: Chi cerchiamo ---------- */
+.v9 .chi-v9 .chi-sx{grid-column:1 / span 5}
+.v9 .chi-foto{margin:clamp(28px,3vw,40px) 0 0;width:min(100%,380px);aspect-ratio:5 / 6;overflow:hidden;background:var(--sabbia)}
+.v9 .chi-foto img{width:100%;height:100%;object-fit:cover}
+@media (max-width:960px){
+  .v9 .chi-v9 .chi-sx{grid-column:1 / -1}
+  .v9 .chi-v9 .testo{order:2}
+  .v9 .chi-v9 .chi-foto{order:3}
+}
+
+/* ---------- chiusure Parliamone / Raccontaci di te ---------- */
+.v9 .chiusura-v9 .griglia{align-items:center;row-gap:32px}
+.v9 .chiusura-sx{grid-column:1 / span 6}
+.v9 .chiusura-sx p{margin-top:16px;max-width:44ch}
+.v9 .chiusura-dx{grid-column:8 / -1;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+@media (max-width:960px){
+  .v9 .chiusura-sx,.v9 .chiusura-dx{grid-column:1 / -1}
+}
+@media (max-width:640px){
+  .v9 .chiusura-dx{align-items:stretch}
+  .v9 .chiusura-dx .link-chiaro{align-self:flex-start}
+}
+
+/* ---------- riga nera verso hotel e trainer ---------- */
+.v9 .riga-collabora{background:var(--nero);color:var(--panna);padding-block:20px;border-bottom:1px solid rgba(248,241,233,.12)}
+.v9 .riga-collabora p{text-align:center;font-family:var(--f-titoli);font-size:var(--t-small);line-height:1.5}
+.v9 .riga-collabora a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+
+/* ---------- footer nero ---------- */
+.v9 .piede-v9{background:var(--nero);color:var(--panna);padding-top:clamp(56px,6vw,88px);padding-bottom:32px}
+.v9 .piede-v9 a{text-decoration:none}
+.v9 .piede-v9 a:hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+.v9 .piede-alto{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
+.v9 .piede-logo-v9{display:inline-flex;min-height:44px;align-items:center}
+.v9 .piede-logo-v9 img{width:clamp(220px,28vw,400px);height:auto;margin-left:calc(-1 * clamp(220px,28vw,400px) * 63 / 3200)}
+.v9 .piede-contatti{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 28px;text-align:right;font-family:var(--f-titoli);font-size:var(--t-small);font-weight:300}
+.v9 .piede-contatti a{display:inline-flex;align-items:center;min-height:44px}
+.v9 .piede-basso{margin-top:clamp(40px,5vw,72px);padding-top:16px;border-top:1px solid var(--linea-chiara);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;font-family:var(--f-titoli);font-size:var(--t-small)}
+.v9 .piede-basso .lingua a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.v9 .piede-basso .lingua a[aria-current="page"]{text-decoration:underline;text-underline-offset:.3em}
+@media (max-width:640px){
+  .v9 .piede-alto{flex-direction:column;align-items:flex-start}
+  .v9 .piede-contatti{flex-direction:column;justify-content:flex-start;text-align:left}
+}
+
+/* ---------- texture 3840×2160 di Daniela (15/11): da tablet in su i Bagliori orizzontali; sul telefono restano quelli verticali ---------- */
+@media (min-width:641px){
+  .v9 .tx-marrone-scuro{background-image:linear-gradient(90deg,rgba(14,13,12,.55) 0%,rgba(14,13,12,.25) 45%,rgba(14,13,12,0) 75%),url(texture/tx-bagliore_marrone_scuro-16x9.jpg);background-position:0 0,50% 50%}
+  .v9 .tx-sabbia{background-image:linear-gradient(90deg,rgba(14,13,12,.6) 0%,rgba(14,13,12,.3) 50%,rgba(14,13,12,0) 100%),url(texture/tx-bagliore_sabbia-16x9.jpg);background-position:0 0,50% 50%}
+  .v9 .tx-sage{background-image:linear-gradient(90deg,rgba(14,13,12,.6) 0%,rgba(14,13,12,.35) 50%,rgba(14,13,12,.05) 100%),url(texture/tx-bagliore_sage-16x9.jpg);background-position:0 0,50% 50%}
+}
+
+/* ---------- form candidatura trainer (15/11): manda le risposte al Google Form di Daniela ---------- */
+.v9 .candidatura-v9 .cand-sx{grid-column:1 / span 5}
+.v9 .form-v9{grid-column:7 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+.v9 .form-v9 .campo{grid-column:1 / -1;display:flex;flex-direction:column;gap:10px;margin:0;padding:0;border:0;min-width:0}
+.v9 .form-v9 .campo.mezzo{grid-column:span 1}
+.v9 .form-v9 label,.v9 .form-v9 legend{font-family:var(--f-titoli);font-size:var(--t-small);font-weight:500;line-height:1.4;color:var(--nero);padding:0}
+.v9 .form-v9 legend{margin-bottom:10px}
+.v9 .form-v9 .fac{font-weight:400;color:var(--marrone)}
+.v9 .form-v9 input[type=text],.v9 .form-v9 input[type=email],.v9 .form-v9 input[type=tel],.v9 .form-v9 input[type=date],.v9 .form-v9 textarea{
+  width:100%;min-height:48px;padding:12px 14px;border:1px solid rgba(14,13,12,.5);border-radius:0;background:var(--bianco);
+  font-family:var(--f-testo);font-size:var(--t-ui);line-height:1.4;color:var(--nero);-webkit-appearance:none;appearance:none}
+.v9 .form-v9 textarea{resize:vertical;min-height:112px}
+.v9 .form-v9 input:focus-visible,.v9 .form-v9 textarea:focus-visible{outline:2px solid var(--nero);outline-offset:2px}
+.v9 .form-v9 .scelte{display:flex;flex-wrap:wrap;gap:4px 28px}
+.v9 .form-v9 .scelta{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-family:var(--f-testo);font-size:var(--t-ui);font-weight:400;cursor:pointer}
+.v9 .form-v9 .scelta input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--nero)}
+.v9 .form-v9 .altro{flex:1 1 100%;margin-top:4px}
+.v9 .form-v9 .consenso .scelta{align-items:flex-start;font-size:var(--t-small);line-height:1.5}
+.v9 .form-v9 .consenso .scelta input{margin-top:1px}
+.v9 .form-v9 [aria-invalid=true]{border:2px solid var(--marrone)!important}
+.v9 .form-v9 fieldset[aria-invalid=true]{border:0!important}
+.v9 .form-v9 fieldset[aria-invalid=true] legend,.v9 .form-v9 .campo[aria-invalid=true] .scelta{color:var(--marrone)}
+.v9 .form-v9 .form-fondo{grid-column:1 / -1;margin-top:8px}
+.v9 .form-v9 .btn-pieno{background:var(--nero);color:var(--panna)}
+.v9 .form-v9 .btn-pieno:hover{background:var(--marrone);border-color:var(--marrone)}
+.v9 .form-v9 .btn[disabled]{opacity:.6;cursor:progress}
+.v9 .form-v9 .form-esito{grid-column:1 / -1;font-family:var(--f-testo);font-size:var(--t-lead);line-height:1.5;margin:0}
+.v9 .form-v9 .form-esito:empty{display:none}
+.v9 .form-v9.inviato .campo,.v9 .form-v9.inviato .form-fondo{display:none}
+@media (max-width:960px){
+  .v9 .candidatura-v9 .cand-sx,.v9 .form-v9{grid-column:1 / -1}
+}
+@media (max-width:640px){
+  .v9 .form-v9 .campo.mezzo{grid-column:1 / -1}
+  .v9 .form-v9 .btn{width:100%}
+}
+.v9 .form-v9 .errore-campo{font-family:var(--f-titoli);font-size:var(--t-small);font-weight:500;color:var(--marrone)}
+
+/* Eventi (hotel): foto verticale del tavolino, il centro sui cartoncini */
+.v9 .card-foto img.foto-eventi{object-position:50% 55%}
